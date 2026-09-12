@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.R.A.Y.A.A.S - Predictive Rescue & Ai-Assisted Alert System</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">P.R.A.Y.A.A.S</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Map View</a></li>
+                <li><a href="#">Rescue Plan</a></li>
+                <li><a href="#">Data Insights</a></li>
+            </ul>
+        </nav>
+        <div class="status-indicator">
+            <span class="dot live"></span> System Online
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="sidebar">
+            <h2>Flood Analysis</h2>
+            
+            <div class="control-group">
+                <label for="time-slider">Forecast Horizon (Hours)</label>
+                <input type="range" id="time-slider" min="0" max="48" step="12" value="24">
+                <div class="slider-labels">
+                    <span>Now</span>
+                    <span>+12h</span>
+                    <span>+24h</span>
+                    <span>+48h</span>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <h3>Risk Level</h3>
+                    <p class="risk-high">High</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Affected Area</h3>
+                    <p>42 sq km</p>
+                </div>
+            </div>
+            
+            <button id="run-inference-btn" class="primary-btn">Run AI Inference</button>
+            <button id="generate-rescue-btn" class="secondary-btn">Generate Rescue Plan</button>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+            
+            <!-- Floating overlay for map legend -->
+            <div class="map-legend">
+                <h4>Legend</h4>
+                <div class="legend-item"><span class="color-box flood-predicted"></span> Predicted Flood</div>
+                <div class="legend-item"><span class="color-box evacuation-route"></span> Evacuation Route</div>
+                <div class="legend-item"><span class="color-box safe-zone"></span> Safe Zone</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
