@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 from contextlib import asynccontextmanager
 import logging
 
@@ -46,15 +48,14 @@ app.add_middleware(
 # Include routers
 app.include_router(disasters.router, prefix="/api/v1/disasters", tags=["disasters"])
 
+# Mount P.R.A.Y.A.A.S Frontend
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
 
 @app.get("/")
 async def root():
-    """Root endpoint"""
-    return {
-        "message": "Disaster Management System API",
-        "version": "1.0.0",
-        "status": "operational"
-    }
+    """Root endpoint - Redirects to P.R.A.Y.A.A.S frontend"""
+    return RedirectResponse(url="/static/index.html")
 
 
 @app.get("/health")

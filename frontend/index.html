@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.R.A.Y.A.A.S — Predictive Rescue & AI-Assisted Alert System</title>
+    <meta name="description" content="AI-driven flood prediction, impact analysis, and rescue coordination for India">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">P.R.A.Y.A.A.S</div>
+        <div class="logo-sub">Predictive Rescue & AI-Assisted Alert System</div>
+        <div class="status-indicator">
+            <span class="dot live"></span> System Online
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="sidebar">
+            <h2>Flood Simulation</h2>
+
+            <!-- Step 1: Select State -->
+            <div class="control-group">
+                <label>Target State</label>
+                <select id="state-select">
+                    <option value="assam">Assam</option>
+                    <option value="kerala">Kerala</option>
+                </select>
+            </div>
+
+            <!-- Step 2: Rainfall Intensity -->
+            <div class="control-group">
+                <label for="rain-slider">Simulated Rainfall (mm/day)</label>
+                <input type="range" id="rain-slider" min="50" max="350" step="10" value="200">
+                <div class="slider-labels">
+                    <span>50mm</span>
+                    <span>200mm</span>
+                    <span>350mm</span>
+                </div>
+            </div>
+
+            <!-- Step 3: Trigger -->
+            <button id="simulate-btn" class="primary-btn">⚡ Simulate Flood Event</button>
+
+            <hr class="divider">
+
+            <!-- Live Stats Panel -->
+            <div id="stats-panel" class="stats-panel hidden">
+                <div class="stat-card">
+                    <h3>Risk Level</h3>
+                    <p id="stat-risk" class="risk-high">—</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Flood Area</h3>
+                    <p id="stat-area">—</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Population</h3>
+                    <p id="stat-pop">—</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Priority Zones</h3>
+                    <p id="stat-zones">—</p>
+                </div>
+            </div>
+
+            <!-- Phase Buttons (appear after simulation) -->
+            <div id="phase-buttons" class="hidden">
+                <button id="btn-predict" class="phase-btn active-phase" disabled>✓ 1. Predict Flood</button>
+                <button id="btn-impact" class="phase-btn">2. Impact Analysis</button>
+                <button id="btn-priority" class="phase-btn">3. Prioritize Zones</button>
+                <button id="btn-route" class="phase-btn">4. Rescue Routes</button>
+            </div>
+
+            <!-- Timeline Log -->
+            <div id="log-panel" class="hidden">
+                <h3>Event Log</h3>
+                <div id="event-log"></div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+
+            <div class="map-legend">
+                <h4>Legend</h4>
+                <div class="legend-item"><span class="color-box flood-predicted"></span> Predicted Flood Zone</div>
+                <div class="legend-item"><span class="color-box population-zone"></span> Affected Population</div>
+                <div class="legend-item"><span class="color-box priority-zone"></span> Priority Response Zone</div>
+                <div class="legend-item"><span class="color-box evacuation-route"></span> Evacuation Route</div>
+                <div class="legend-item"><span class="color-box safe-zone"></span> Safe Zone / Shelter</div>
+                <div class="legend-item"><span class="color-box rescue-team"></span> Rescue Team</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
