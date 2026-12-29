@@ -340,13 +340,6 @@ This repository represents an early working prototype. Below is a clear breakdow
 
 ---
 
-## 👨‍💻 Repository & Links
-
-* **Repository:** [shrivaradb/PRAYAAS](https://github.com/shrivaradb/PRAYAAS)
-* **Upstream Origin:** [Versannon/project-p.r.a.y.a.a.s](https://github.com/Versannon/project-p.r.a.y.a.a.s)
-* **GitHub Profile:** [Shrivarad Bhagwatikar (@shrivaradb)](https://github.com/shrivaradb)
-
----
 
 ## 📄 License
 
